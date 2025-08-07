@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Explain It To Me</title>
+  <style>
+    body { font-family: Arial; margin: 2rem; }
+    textarea, select, button { width: 100%; margin-top: 1rem; }
+  </style>
+</head>
+<body>
+  <h1>Explain It To Me</h1>
+  <textarea id="inputText" rows="8" placeholder="Paste complex text here..."></textarea>
+  
+  <select id="level">
+    <option value="child">Explain to a 5-year-old</option>
+    <option value="teen">Explain to a teenager</option>
+    <option value="adult">Explain to a college student</option>
+    <option value="expert">Explain to a domain expert</option>
+  </select>
+
+  <button onclick="getExplanation()">Explain It</button>
+
+  <h2>Explanation:</h2>
+  <p id="output"></p>
+
+  <script>
+    async function getExplanation() {
+      const inputText = document.getElementById("inputText").value;
+      const level = document.getElementById("level").value;
+
+      const response = await fetch('/api/explain', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ text: inputText, level: level })
+      });
+
+      const data = await response.json();
+      document.getElementById("output").textContent = data.result || "No response";
+    }
+  </script>
+</body>
+</html>
